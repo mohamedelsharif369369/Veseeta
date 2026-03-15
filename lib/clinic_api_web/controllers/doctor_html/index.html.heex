@@ -1,0 +1,26 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Listing Doctors
+    <:actions>
+      <.button href={~p"/doctors/new"}>
+        <.icon name="hero-plus" /> New Doctor
+      </.button>
+    </:actions>
+  </.header>
+
+  <.table id="doctors" rows={@doctors} row_click={&JS.navigate(~p"/doctors/#{&1}")}>
+    <:col :let={doctor} label="Name">{doctor.name}</:col>
+    <:col :let={doctor} label="Specialty">{doctor.specialty}</:col>
+    <:action :let={doctor}>
+      <div class="sr-only">
+        <.link navigate={~p"/doctors/#{doctor}"}>Show</.link>
+      </div>
+      <.link navigate={~p"/doctors/#{doctor}/edit"}>Edit</.link>
+    </:action>
+    <:action :let={doctor}>
+      <.link href={~p"/doctors/#{doctor}"} method="delete" data-confirm="Are you sure?">
+        Delete
+      </.link>
+    </:action>
+  </.table>
+</Layouts.app>

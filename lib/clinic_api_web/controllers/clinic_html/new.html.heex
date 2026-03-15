@@ -1,0 +1,8 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    New Clinic
+    <:subtitle>Use this form to manage clinic records in your database.</:subtitle>
+  </.header>
+
+  <.clinic_form changeset={@changeset} action={~p"/clinics"} return_to={~p"/clinics"} />
+</Layouts.app>

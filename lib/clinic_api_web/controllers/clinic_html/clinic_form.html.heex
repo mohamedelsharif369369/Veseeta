@@ -1,0 +1,9 @@
+<.form :let={f} for={@changeset} action={@action}>
+  <.input field={f[:name]} type="text" label="Name" />
+  <.input field={f[:address]} type="text" label="Address" />
+  <.input field={f[:phone]} type="text" label="Phone" />
+  <footer>
+    <.button variant="primary">Save Clinic</.button>
+    <.button :if={@return_to} href={@return_to}>Cancel</.button>
+  </footer>
+</.form>

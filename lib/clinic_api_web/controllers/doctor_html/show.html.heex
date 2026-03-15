@@ -1,0 +1,19 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Doctor {@doctor.id}
+    <:subtitle>This is a doctor record from your database.</:subtitle>
+    <:actions>
+      <.button navigate={~p"/doctors"}>
+        <.icon name="hero-arrow-left" />
+      </.button>
+      <.button variant="primary" navigate={~p"/doctors/#{@doctor}/edit?return_to=show"}>
+        <.icon name="hero-pencil-square" /> Edit doctor
+      </.button>
+    </:actions>
+  </.header>
+
+  <.list>
+    <:item title="Name">{@doctor.name}</:item>
+    <:item title="Specialty">{@doctor.specialty}</:item>
+  </.list>
+</Layouts.app>

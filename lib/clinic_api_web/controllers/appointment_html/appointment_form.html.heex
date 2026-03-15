@@ -1,0 +1,7 @@
+<.form :let={f} for={@changeset} action={@action}>
+  <.input field={f[:date]} type="datetime-local" label="Date" />
+  <footer>
+    <.button variant="primary">Save Appointment</.button>
+    <.button :if={@return_to} href={@return_to}>Cancel</.button>
+  </footer>
+</.form>
